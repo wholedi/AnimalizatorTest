@@ -1,0 +1,183 @@
+const faqButton = document.querySelector('.header__button');
+const faq = document.querySelector('.faq');
+const faqClose = document.querySelector('.faq__close');
+const main = document.querySelector('.main');
+
+function toggleFaq() {
+    const isOpen = document.body.classList.toggle('faq-open');
+    faqButton.setAttribute('aria-expanded', isOpen);
+    faq.inert = !isOpen;
+    main.inert = isOpen;
+    if (isOpen) {
+        faqClose.focus();
+    } else {
+        faqButton.focus();
+    }
+}
+
+faqButton.addEventListener('click', toggleFaq);
+faqClose.addEventListener('click', toggleFaq);
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && document.body.classList.contains('faq-open')) {
+        toggleFaq();
+    }
+});
+
+const hero = document.querySelector('.hero');
+const heroButton = document.querySelector('.hero__btn');
+const pet = document.querySelector('.pet');
+const petForm = document.querySelector('.pet__form');
+
+const heightInput = document.querySelector('#pet-height');
+const weightInput = document.querySelector('#pet-weight');
+const nameInput = document.querySelector('#pet-name');
+const description = document.querySelector('.pet__description');
+const photoButton = document.querySelector('.pet__btn');
+const result = document.querySelector('.result');
+const resultTitle = document.querySelector('.result__title');
+const resultBreed = document.querySelector('.result__breed');
+const resultName = document.querySelector('.result__name');
+const resultImage = document.querySelector('.result__img');
+const resultNotice = document.querySelector('.result__notice');
+const download = document.querySelector('.result__download');
+const reveal = document.querySelector('.pet__reveal');
+const petImage = document.querySelector('.pet__img');
+const heroNotice = document.querySelector('.hero__notice');
+let animals;
+let selectedAnimal;
+let selection;
+let screen = hero;
+let requestId = 0;
+
+async function getAnimals() {
+    if (!animals) {
+        const response = await fetch('data/animals.json');
+        if (!response.ok) throw new Error('JSON недоступен');
+        animals = await response.json();
+    }
+    return animals;
+}
+
+function showScreen(next, focus) {
+    screen.hidden = true;
+    next.hidden = false;
+    screen = next;
+    window.scrollTo(0, 0);
+    focus?.focus({ preventScroll: true });
+}
+
+function setRange(input, range) {
+    input.min = range[0];
+    input.max = range[1];
+    input.closest('.pet__field').querySelector('p').textContent = `диапазон параметров (${range.join(' - ')})`;
+}
+
+function clearSelection() {
+    selection = null;
+    reveal.hidden = true;
+    photoButton.hidden = true;
+    description.hidden = true;
+}
+
+heroButton.addEventListener('click', async () => {
+    const checked = document.querySelector('input[name="pet"]:checked');
+    if (!checked) return;
+    const id = ++requestId;
+    heroButton.disabled = true;
+    heroNotice.hidden = true;
+    try {
+        const data = await getAnimals();
+        if (id !== requestId || !checked.checked || screen !== hero) return;
+        selectedAnimal = data[checked.value];
+        petForm.reset();
+        clearSelection();
+        setRange(heightInput, selectedAnimal.height);
+        setRange(weightInput, selectedAnimal.weight);
+        petImage.src = `images/${checked.value}-card.svg`;
+        await petImage.decode();
+        if (id !== requestId || !checked.checked || screen !== hero) return;
+        petImage.alt = selectedAnimal.name;
+        showScreen(pet, pet.querySelector('.pet__title'));
+    } catch (error) {
+        console.error('Ошибка загрузки данных питомцев:', error);
+        if (id !== requestId) return;
+        heroNotice.textContent = 'Не удалось загрузить данные. Проверьте подключение и путь к файлу animals.json.';
+        heroNotice.hidden = false;
+    } finally {
+        heroButton.disabled = false;
+    }
+});
+
+function inRange(value, range) {
+    return value >= range[0] && value <= range[1];
+}
+
+petForm.addEventListener('submit', event => {
+    event.preventDefault();
+    nameInput.setCustomValidity(nameInput.value.trim().length < 2 ? 'Введите минимум 2 символа' : '');
+    if (!petForm.reportValidity() || !selectedAnimal) return;
+    const height = Number(heightInput.value);
+    const weight = Number(weightInput.value);
+    const name = nameInput.value.trim();
+    const breed = selectedAnimal.breeds.find(item =>
+        item.height && item.weight && inRange(height, item.height) && inRange(weight, item.weight)
+    ) || selectedAnimal.breeds.find(item => !item.height && !item.weight);
+    selection = { breed, name };
+    description.textContent = `Порода с весом ${weight}кг, и ростом ${height}см — ${breed.name}`;
+    description.hidden = false;
+    photoButton.hidden = false;
+    reveal.hidden = false;
+});
+
+photoButton.addEventListener('click', () => {
+    if (!selection) return;
+    const { breed, name } = selection;
+    resultBreed.textContent = `«${breed.name}»`;
+    resultName.textContent = name;
+    resultImage.alt = breed.name;
+    resultImage.hidden = true;
+    resultNotice.hidden = true;
+    download.hidden = true;
+    download.href = breed.image;
+    resultImage.src = new URL(breed.image, document.baseURI).href;
+    if (resultImage.complete && resultImage.naturalWidth > 0) {
+        resultImage.hidden = false;
+        download.hidden = false;
+    }
+    showScreen(result, resultTitle);
+});
+
+resultImage.addEventListener('load', () => {
+    if (result.hidden) return;
+    resultImage.hidden = false;
+    resultNotice.hidden = true;
+    download.hidden = false;
+});
+
+resultImage.addEventListener('error', () => {
+    if (result.hidden) return;
+    resultImage.hidden = true;
+    resultNotice.hidden = false;
+    download.hidden = true;
+});
+
+petForm.addEventListener('input', () => {
+    nameInput.setCustomValidity('');
+    clearSelection();
+});
+
+function reset() {
+    requestId++;
+    if (document.body.classList.contains('faq-open')) toggleFaq();
+    petForm.reset();
+    nameInput.setCustomValidity('');
+    clearSelection();
+    selectedAnimal = null;
+    heroNotice.hidden = true;
+    document.querySelectorAll('input[name="pet"]').forEach(input => input.checked = false);
+    showScreen(hero);
+}
+
+document.querySelector('.result__retry').addEventListener('click', reset);
+document.querySelector('.header__logo').addEventListener('click', reset);

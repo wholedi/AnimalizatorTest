@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Animalizator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+    <div class="header__container container">
+        <button type="button" class="header__logo" aria-label="На главный экран">
+            <span class="header__logo-emblem">A</span>
+            <span class="header__logo-name">Animalizator</span>
+        </button>
+        <button type="button" class="header__button" aria-controls="faq" aria-expanded="false">FAQ</button>
+    </div>
+    <section class="faq" id="faq" aria-labelledby="faq-title" inert>
+        <div class="faq__container container">
+            <h2 class="faq__title title" id="faq-title">FAQ</h2>
+            <button class="faq__close" type="button" aria-label="Закрыть FAQ"></button>
+            <ol class="faq__list">
+                <li>Выбираем тип питомца</li>
+                <li>Указываем параметры в допустимом диапазоне</li>
+                <li>Получаем предполагаемую породу питомца</li>
+                <li>Любуемся картинкой животного</li>
+            </ol>
+        </div>
+    </section>
+</header>
+<main class="main">
+    <section class="hero block">
+        <div class="container">
+            <h1 class="title">
+                Выберите питомца для продолжения
+            </h1>
+
+            <div class="hero__items">
+                <label class="hero__item">
+                    <input type="radio" name="pet" value="bear">
+                    <img class="hero__img" src="images/bear.svg" alt="Мишка">
+                    <span class="hero__name">Мишка</span>
+                </label>
+
+                <label class="hero__item">
+                    <input type="radio" name="pet" value="cat">
+                    <img class="hero__img" src="images/cat.svg" alt="Котенок">
+                    <span class="hero__name">Котенок</span>
+                </label>
+
+                <label class="hero__item">
+                    <input type="radio" name="pet" value="dog">
+                    <img class="hero__img" src="images/dog.svg" alt="Собачка">
+                    <span class="hero__name">Собачка</span>
+                </label>
+
+                <label class="hero__item">
+                    <input type="radio" name="pet" value="tiger">
+                    <img class="hero__img" src="images/tiger.svg" alt="Тигренок">
+                    <span class="hero__name">Тигренок</span>
+                </label>
+            </div>
+
+            <p class="hero__notice" hidden role="alert"></p>
+            <button class="hero__btn" type="button">
+                Продолжить
+            </button>
+        </div>
+    </section>
+    <section class="pet block" hidden>
+        <div class="container">
+            <div class="pet__content">
+                <div class="pet__picture">
+                    <img class="pet__img" src="images/bear-card.svg" alt="Медведь">
+                </div>
+                <form class="pet__form" id="pet-form">
+                    <h2 class="pet__title" tabindex="-1">Укажите параметры питомца</h2>
+                    <div class="pet__wrapper-field">
+                        <div class="pet__field">
+                            <label for="pet-height">Рост:</label>
+                            <input id="pet-height" type="number" min="160" max="300" step="1" required>
+                            <span>см.</span>
+                            <p>диапазон параметров (160 - 300)</p>
+                        </div>
+                        <div class="pet__field">
+                            <label for="pet-weight">Вес:</label>
+                            <input id="pet-weight" type="number" min="300" max="500" step="1" required>
+                            <span>кг.</span>
+                            <p>диапазон параметров (300 - 500)</p>
+                        </div>
+                        <div class="pet__field">
+                            <label for="pet-name">Имя:</label>
+                            <input id="pet-name" type="text" minlength="2" maxlength="500" required>
+                            <p>Количество символов (2-500)</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="pet__result">
+                <button class="pet__determine" type="submit" form="pet-form">Определить питомца по параметрам</button>
+                <div class="pet__reveal" hidden>
+                    <p class="pet__description" aria-live="polite" hidden></p>
+                    <button class="pet__btn" type="button" hidden>Смотреть фотографию</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="result block" hidden>
+        <div class="container">
+            <h2 class="result__title" tabindex="-1">Перед вами фотография <span class="result__breed"></span></h2>
+            <img class="result__img" src="images/bear1.jpg" alt="" hidden>
+            <p class="result__notice" hidden>Фотография пока не добавлена.</p>
+            <p class="result__name"></p>
+            <div class="result__buttons">
+                <a class="result__download" href="images/bear1.jpg" download hidden>Скачать фотографию</a>
+                <button class="result__retry" type="button">Попробовать еще раз</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+{
+    "tiger": {
+        "name": "Тигр",
+        "weight": [
+            100,
+            200
+        ],
+        "height": [
+            50,
+            80
+        ],
+        "breeds": [
+            {
+                "name": "Малайский тигр",
+                "weight": [
+                    100,
+                    120
+                ],
+                "height": [
+                    50,
+                    65
+                ],
+                "image": "images/tiger1.jpg"
+            },
+            {
+                "name": "Бенгальский тигр",
+                "weight": [
+                    121,
+                    200
+                ],
+                "height": [
+                    66,
+                    80
+                ],
+                "image": "images/tiger2.jpg"
+            },
+            {
+                "name": "Золотой тигр",
+                "weight": null,
+                "height": null,
+                "image": "images/tiger3.jpg"
+            }
+        ]
+    },
+    "dog": {
+        "name": "Собаки",
+        "weight": [
+            1,
+            60
+        ],
+        "height": [
+            10,
+            70
+        ],
+        "breeds": [
+            {
+                "name": "Йоркширский терьер",
+                "weight": [
+                    1,
+                    3
+                ],
+                "height": [
+                    10,
+                    15
+                ],
+                "image": "images/dog1.jpg"
+            },
+            {
+                "name": "Джек рассел терьер",
+                "weight": [
+                    4,
+                    8
+                ],
+                "height": [
+                    16,
+                    23
+                ],
+                "image": "images/dog2.jpg"
+            },
+            {
+                "name": "Корги",
+                "weight": [
+                    9,
+                    12
+                ],
+                "height": [
+                    24,
+                    30
+                ],
+                "image": "images/dog3.jpg"
+            },
+            {
+                "name": "Австралийский келпи",
+                "weight": [
+                    13,
+                    20
+                ],
+                "height": [
+                    31,
+                    45
+                ],
+                "image": "images/dog4.jpg"
+            },
+            {
+                "name": "Ротвейлер",
+                "weight": [
+                    21,
+                    60
+                ],
+                "height": [
+                    46,
+                    70
+                ],
+                "image": "images/dog5.jpg"
+            },
+            {
+                "name": "Хаски",
+                "weight": null,
+                "height": null,
+                "image": "images/dog6.jpg"
+            }
+        ]
+    },
+    "cat": {
+        "name": "Кот",
+        "weight": [
+            3,
+            20
+        ],
+        "height": [
+            12,
+            48
+        ],
+        "breeds": [
+            {
+                "name": "Манчкин",
+                "weight": [
+                    3,
+                    5
+                ],
+                "height": [
+                    12,
+                    25
+                ],
+                "image": "images/cat1.jpg"
+            },
+            {
+                "name": "Мейн-кун",
+                "weight": [
+                    6,
+                    12
+                ],
+                "height": [
+                    26,
+                    41
+                ],
+                "image": "images/cat2.jpg"
+            },
+            {
+                "name": "Каракал",
+                "weight": [
+                    13,
+                    20
+                ],
+                "height": [
+                    42,
+                    48
+                ],
+                "image": "images/cat3.jpg"
+            },
+            {
+                "name": "Бенгальский",
+                "weight": null,
+                "height": null,
+                "image": "images/cat4.jpeg"
+            }
+        ]
+    },
+    "bear": {
+        "name": "Медведь",
+        "weight": [
+            300,
+            500
+        ],
+        "height": [
+            160,
+            300
+        ],
+        "breeds": [
+            {
+                "name": "Европейский бурый медведь",
+                "weight": [
+                    300,
+                    350
+                ],
+                "height": [
+                    160,
+                    180
+                ],
+                "image": "images/bear1.jpg"
+            },
+            {
+                "name": "Гризли",
+                "weight": [
+                    351,
+                    450
+                ],
+                "height": [
+                    181,
+                    220
+                ],
+                "image": "images/bear2.jpg"
+            },
+            {
+                "name": "Японский бурый медведь",
+                "weight": [
+                    451,
+                    500
+                ],
+                "height": [
+                    221,
+                    300
+                ],
+                "image": "images/bear3.jpg"
+            },
+            {
+                "name": "Черный медведь",
+                "weight": null,
+                "height": null,
+                "image": "images/bear4.jpg"
+            }
+        ]
+    }
+}
