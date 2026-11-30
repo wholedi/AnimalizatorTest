@@ -88,7 +88,7 @@ body {
 }
 
 .header__logo-emblem {
-    font-size: 52px;
+    font-size: 38px;
     padding: 2px 9px;
     border: 3px solid #000;
     background: #C4C4C4;
@@ -242,12 +242,12 @@ body {
     }
 
     .header__logo-emblem {
-        font-size: 62px;
+        font-size: 48px;
     }
 
     .header__button {
         font-size: 35px;
-        padding: 20px 30px;
+        padding: 10px 30px;
     }
 
     .header__logo {
@@ -271,6 +271,10 @@ body {
 
     .hero__img {
         max-width: 100px;
+    }
+
+    .header__button {
+        padding: 15px 30px;
     }
 
     .hero__name {
@@ -299,7 +303,7 @@ body {
     }
 
     .header__logo-emblem {
-        font-size: 72px;
+        font-size: 58px;
     }
 }
 
@@ -331,7 +335,7 @@ body {
     }
 
     .header__logo-emblem {
-        font-size: 82px;
+        font-size: 68px;
         padding: 2px 13px;
     }
 
@@ -347,7 +351,6 @@ body {
 
     .header__button {
         font-size: 42px;
-        padding: 8px 30px;
         max-width: 300px;
         width: 100%;
     }
@@ -676,7 +679,8 @@ body.faq-open {
 }
 
 .pet__field input[type="number"] {
-    appearance: auto;
+    appearance: textfield;
+    -moz-appearance: textfield;
     cursor: text;
 }
 
@@ -685,8 +689,10 @@ body.faq-open {
     text-align: center;
 }
 
-.pet__field input[type="number"]::-webkit-inner-spin-button {
-    opacity: 1;
+.pet__field input[type="number"]::-webkit-inner-spin-button,
+.pet__field input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .pet__field {
@@ -865,4 +871,14 @@ body.faq-open {
 
 .pet__determine:hover {
     color: #336e73;
+}
+
+.pet__field input.is-invalid {
+    border-color: #d32f2f;
+}
+
+.pet__field .pet__error {
+    color: #d32f2f;
+    font-size: 13px;
+    max-width: 280px;
 }

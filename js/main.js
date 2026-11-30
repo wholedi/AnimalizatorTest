@@ -91,6 +91,7 @@ heroButton.addEventListener('click', async () => {
         if (id !== requestId || !checked.checked || screen !== hero) return;
         selectedAnimal = data[checked.value];
         petForm.reset();
+        clearValidation();
         clearSelection();
         setRange(heightInput, selectedAnimal.height);
         setRange(weightInput, selectedAnimal.weight);
@@ -115,8 +116,12 @@ function inRange(value, range) {
 
 petForm.addEventListener('submit', event => {
     event.preventDefault();
-    nameInput.setCustomValidity(nameInput.value.trim().length < 2 ? 'Введите минимум 2 символа' : '');
-    if (!petForm.reportValidity() || !selectedAnimal) return;
+    if (!selectedAnimal) return;
+    const invalid = fields.filter(input => !validateField(input));
+    if (invalid.length) {
+        invalid[0].focus();
+        return;
+    }
     const height = Number(heightInput.value);
     const weight = Number(weightInput.value);
     const name = nameInput.value.trim();
@@ -162,16 +167,58 @@ resultImage.addEventListener('error', () => {
     download.hidden = true;
 });
 
-petForm.addEventListener('input', () => {
-    nameInput.setCustomValidity('');
-    clearSelection();
+const fields = [heightInput, weightInput, nameInput];
+
+function showFieldError(input, message) {
+    const error = document.getElementById(`${input.id}-error`);
+    input.classList.toggle('is-invalid', Boolean(message));
+    input.setAttribute('aria-invalid', String(Boolean(message)));
+    error.textContent = message;
+    error.hidden = !message;
+}
+
+function validateField(input) {
+    let message = '';
+    const value = input.value.trim();
+
+    if (input === nameInput) {
+        if (value.length < 2 || value.length > 500) {
+            message = 'Введите имя от 2 до 500 символов.';
+        }
+    } else {
+        const label = input === heightInput ? 'рост' : 'вес';
+        const unit = input === heightInput ? 'см' : 'кг';
+        if (input.validity.badInput || !value || !Number.isInteger(Number(value)) ||
+            !inRange(Number(value), [Number(input.min), Number(input.max)])) {
+            message = `Введите ${label} от ${input.min} до ${input.max} ${unit} (целое число).`;
+        }
+    }
+
+    showFieldError(input, message);
+    return !message;
+}
+
+function clearValidation() {
+    fields.forEach(input => showFieldError(input, ''));
+}
+
+fields.forEach(input => {
+    input.addEventListener('input', () => {
+        validateField(input);
+        clearSelection();
+    });
+    input.addEventListener('blur', () => {
+        if (input.value || input.validity.badInput || input.classList.contains('is-invalid')) {
+            validateField(input);
+        }
+    });
 });
 
 function reset() {
     requestId++;
     if (document.body.classList.contains('faq-open')) toggleFaq();
     petForm.reset();
-    nameInput.setCustomValidity('');
+    clearValidation();
     clearSelection();
     selectedAnimal = null;
     heroNotice.hidden = true;
