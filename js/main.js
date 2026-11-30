@@ -39,6 +39,7 @@ const resultTitle = document.querySelector('.result__title');
 const resultBreed = document.querySelector('.result__breed');
 const resultName = document.querySelector('.result__name');
 const resultImage = document.querySelector('.result__img');
+const resultSource = document.querySelector('.result__picture source');
 const resultNotice = document.querySelector('.result__notice');
 const download = document.querySelector('.result__download');
 const reveal = document.querySelector('.pet__reveal');
@@ -49,6 +50,42 @@ let selectedAnimal;
 let selection;
 let screen = hero;
 let requestId = 0;
+
+const choicePopup = document.querySelector('.choice-popup-overlay');
+const header = document.querySelector('.header');
+const choicePopupClose = document.querySelector('.choice-popup__close');
+
+function toggleChoicePopup(isOpen) {
+    choicePopup.hidden = !isOpen;
+    document.body.classList.toggle('choice-popup-open', isOpen);
+    main.inert = isOpen;
+    header.inert = isOpen;
+    if (isOpen) {
+        choicePopupClose.focus();
+    } else {
+        heroButton.focus();
+    }
+}
+
+choicePopupClose.addEventListener('click', () => toggleChoicePopup(false));
+
+document.addEventListener('keydown', event => {
+    if (!choicePopup.hidden && event.key === 'Tab') {
+        event.preventDefault();
+        choicePopupClose.focus();
+    }
+});
+
+document.addEventListener('click', event => {
+    if (screen !== hero || !choicePopup.hidden || document.body.classList.contains('faq-open')) return;
+    if (event.target.closest('.hero__item, button, a, .faq, .choice-popup')) return;
+    const checked = hero.querySelector('input[name="pet"]:checked');
+    if (checked) {
+        checked.checked = false;
+        requestId++;
+        heroNotice.hidden = true;
+    }
+});
 
 async function getAnimals() {
     if (!animals) {
@@ -82,7 +119,10 @@ function clearSelection() {
 
 heroButton.addEventListener('click', async () => {
     const checked = document.querySelector('input[name="pet"]:checked');
-    if (!checked) return;
+    if (!checked) {
+        toggleChoicePopup(true);
+        return;
+    }
     const id = ++requestId;
     heroButton.disabled = true;
     heroNotice.hidden = true;
@@ -145,6 +185,7 @@ photoButton.addEventListener('click', () => {
     resultNotice.hidden = true;
     download.hidden = true;
     download.href = breed.image;
+    resultSource.srcset = new URL(breed.image.replace(/\.jpe?g$/i, '.webp'), document.baseURI).href;
     resultImage.src = new URL(breed.image, document.baseURI).href;
     if (resultImage.complete && resultImage.naturalWidth > 0) {
         resultImage.hidden = false;

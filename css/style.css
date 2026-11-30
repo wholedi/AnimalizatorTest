@@ -445,11 +445,11 @@ body.faq-open {
     line-height: 1.3;
 }
 
-.faq__list li {
+.faq__list .faq__item {
     margin-bottom: 14px;
 }
 
-.faq__list li::marker {
+.faq__list .faq__item::marker {
     content: counter(list-item) ") ";
 }
 
@@ -881,4 +881,55 @@ body.faq-open {
     color: #d32f2f;
     font-size: 13px;
     max-width: 280px;
+}
+
+
+body.choice-popup-open {
+    overflow: hidden;
+}
+
+.choice-popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(102 167 171 / 32%);
+}
+
+.choice-popup {
+    width: calc(100% - 30px);
+    max-width: 360px;
+    padding: 25px 20px;
+    background: #fff;
+    color: #000;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.choice-popup p {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.choice-popup__close {
+    padding: 10px 32px;
+    background: #66a7ab;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.choice-popup__close:hover {
+    background: #336e73;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .choice-popup-overlay:not([hidden]) .choice-popup {
+        animation: appear 0.25s ease-out both;
+    }
 }

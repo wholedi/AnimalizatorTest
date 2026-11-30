@@ -22,10 +22,10 @@
             <h2 class="faq__title title" id="faq-title">FAQ</h2>
             <button class="faq__close" type="button" aria-label="Закрыть FAQ"></button>
             <ol class="faq__list">
-                <li>Выбираем тип питомца</li>
-                <li>Указываем параметры в допустимом диапазоне</li>
-                <li>Получаем предполагаемую породу питомца</li>
-                <li>Любуемся картинкой животного</li>
+                <li class="faq__item">Выбираем тип питомца</li>
+                <li class="faq__item">Указываем параметры в допустимом диапазоне</li>
+                <li class="faq__item">Получаем предполагаемую породу питомца</li>
+                <li class="faq__item">Любуемся картинкой животного</li>
             </ol>
         </div>
     </section>
@@ -113,7 +113,10 @@
     <section class="result block" hidden>
         <div class="container">
             <h2 class="result__title" tabindex="-1">Перед вами фотография <span class="result__breed"></span></h2>
-            <img class="result__img" src="images/bear1.jpg" alt="" hidden>
+            <picture class="result__picture">
+                <source type="image/webp" srcset="images/bear1.webp">
+                <img class="result__img" src="images/bear1.jpg" alt="" hidden>
+            </picture>
             <p class="result__notice" hidden>Фотография пока не добавлена.</p>
             <p class="result__name"></p>
             <div class="result__buttons">
@@ -123,6 +126,13 @@
         </div>
     </section>
 </main>
+
+<div class="choice-popup-overlay" hidden>
+<div class="choice-popup">
+    <p id="choice-popup-text">Пожалуйста, выберите карточку животного.</p>
+    <button class="choice-popup__close" type="button">ОК</button>
+</div>
+</div>
 
 <script src="js/main.js"></script>
 </body>
